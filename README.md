@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public TikTok data with Python or curl. You can search videos by keyword, read video details and comments, and look up a creator's profile and videos. You need one EveryInfra API key. You do not need a TikTok account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $0.56 per 1,000 calls (about $0.00056 per call). Failed calls and empty results are not charged. The EveryInfra TikTok API has 28 capabilities, all listed on the platform page: <https://everyinfra.com/en/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+This repo reads public TikTok data with Python or curl. You can search videos by keyword, read video details and comments, and look up a creator's profile and videos. You need one EveryInfra API key. You do not need a TikTok account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $0.56 per 1,000 calls (about $0.00056 per call). Failed calls and empty results are not charged. The EveryInfra TikTok API has 28 capabilities, all listed on the platform page: <https://everyinfra.com/en/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -24,7 +24,7 @@ python main.py videos <username> --out user_videos.csv
 - For `user` and `videos`, pass the `author_username` from a `search` result, with or without @. Do not pass a full profile link. An unknown username returns an empty result and is not charged.
 - `comments` attaches at most two replies to each top-level comment.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -62,7 +62,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_mcp>
 
 ### Price
 
@@ -75,8 +75,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 | `user_videos` | $0.56 |
 
 - Billing is per call, about $0.00056 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
-- Prices for the other 23 TikTok capabilities are on the platform page: <https://everyinfra.com/en/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_pricing>
+- Prices for the other 23 TikTok capabilities are on the platform page: <https://everyinfra.com/en/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -120,7 +120,7 @@ These are the fields that the 5 capabilities returned in our test. Each meaning 
 | `duration_seconds` | Duration in seconds. null for content that is not video or audio. |
 | `author_bio` | The author's profile bio; not returned on some requests. |
 
-All parameters and fields: <https://everyinfra.com/en/tiktok-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+All parameters and fields: <https://everyinfra.com/en/tiktok-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_fields_search>
 
 #### `video` (video details)
 
@@ -163,7 +163,7 @@ All parameters and fields: <https://everyinfra.com/en/tiktok-api/search?utm_sour
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 | `duration_seconds` | Duration in seconds. null for content that is not video or audio. |
 
-All parameters and fields: <https://everyinfra.com/en/tiktok-api/video?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+All parameters and fields: <https://everyinfra.com/en/tiktok-api/video?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_fields_video>
 
 #### `comments` (comments)
 
@@ -182,7 +182,7 @@ All parameters and fields: <https://everyinfra.com/en/tiktok-api/video?utm_sourc
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 | `reply_to_id` | ID of the comment being replied to. |
 
-All parameters and fields: <https://everyinfra.com/en/tiktok-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+All parameters and fields: <https://everyinfra.com/en/tiktok-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_fields_comments>
 
 #### `profile` (profile or object details)
 
@@ -205,7 +205,7 @@ All parameters and fields: <https://everyinfra.com/en/tiktok-api/comments?utm_so
 | `created_at` | Creation time, same format as posted_at. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/tiktok-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+All parameters and fields: <https://everyinfra.com/en/tiktok-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_fields_profile>
 
 #### `user_videos` (videos by user)
 
@@ -243,7 +243,7 @@ All parameters and fields: <https://everyinfra.com/en/tiktok-api/profile?utm_sou
 | `duration_seconds` | Duration in seconds. null for content that is not video or audio. |
 | `hashtags` | Hashtags in the text, in order of appearance; absent when there are none. |
 
-All parameters and fields: <https://everyinfra.com/en/tiktok-api/user_videos?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+All parameters and fields: <https://everyinfra.com/en/tiktok-api/user_videos?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_fields_user_videos>
 
 ### FAQ
 
@@ -253,11 +253,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_faq>
 
 **Can I connect the TikTok API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>. An agent can then search TikTok content, read comments, and look up accounts by itself.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_faq>. An agent can then search TikTok content, read comments, and look up accounts by itself.
 
 **What legal points apply when I use TikTok data?**
 
@@ -296,7 +296,7 @@ The EveryInfra TikTok API has 28 capabilities:
 - hashtag detail
 - music detail
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_faq>
 
 ### Tested
 
@@ -312,7 +312,7 @@ Before release, we ran the 5 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 TikTok 公开数据：按关键词搜视频，读视频详情和评论，查作者资料和作者视频。只需一把 EveryInfra API Key，不用 TikTok 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $0.56（每次约 $0.00056），失败和空结果不收费。TikTok 共 28 个能力：<https://everyinfra.com/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+本仓库用 Python 或 curl 读 TikTok 公开数据：按关键词搜视频，读视频详情和评论，查作者资料和作者视频。只需一把 EveryInfra API Key，不用 TikTok 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $0.56（每次约 $0.00056），失败和空结果不收费。TikTok 共 28 个能力：<https://everyinfra.com/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -332,7 +332,7 @@ python main.py videos <用户名> --out user_videos.csv
 - `user` 和 `videos` 传 `search` 结果里的 `author_username`，带不带 @ 都行；不要传完整主页链接。用户名不存在时返回空结果，不扣费。
 - `comments` 每条顶层评论最多附带两条回复。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -370,7 +370,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -383,8 +383,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | 用户视频 | `user_videos` | $0.56 |
 
 - 按调用次数计费，每次约 $0.00056；失败、空结果、参数错误和鉴权失败都不收费。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
-- TikTok 其他 23 个能力的单价见平台页 <https://everyinfra.com/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_pricing>
+- TikTok 其他 23 个能力的单价见平台页 <https://everyinfra.com/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -428,7 +428,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `duration_seconds` | 时长，单位秒。 |
 | `author_bio` | 作者主页简介；部分请求不返回。 |
 
-完整参数和字段：<https://everyinfra.com/tiktok-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+完整参数和字段：<https://everyinfra.com/tiktok-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_fields_search>
 
 #### `video`（视频详情）
 
@@ -471,7 +471,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 | `duration_seconds` | 时长，单位秒。 |
 
-完整参数和字段：<https://everyinfra.com/tiktok-api/video?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+完整参数和字段：<https://everyinfra.com/tiktok-api/video?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_fields_video>
 
 #### `comments`（评论）
 
@@ -490,7 +490,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 | `reply_to_id` | 被回复评论 ID。 |
 
-完整参数和字段：<https://everyinfra.com/tiktok-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+完整参数和字段：<https://everyinfra.com/tiktok-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_fields_comments>
 
 #### `profile`（主页或对象详情）
 
@@ -513,7 +513,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `created_at` | 创建时间，格式同 posted_at。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/tiktok-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+完整参数和字段：<https://everyinfra.com/tiktok-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_fields_profile>
 
 #### `user_videos`（用户视频）
 
@@ -551,7 +551,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `duration_seconds` | 时长，单位秒。 |
 | `hashtags` | 正文里的话题标签数组，按出现顺序；没有时不出现这个字段。 |
 
-完整参数和字段：<https://everyinfra.com/tiktok-api/user_videos?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+完整参数和字段：<https://everyinfra.com/tiktok-api/user_videos?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_fields_user_videos>
 
 ### 常见问题
 
@@ -561,11 +561,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_faq>
 
 **能把 TikTok 接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>。Agent 能自己搜 TikTok 内容、读评论、查账号。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_faq>。Agent 能自己搜 TikTok 内容、读评论、查账号。
 
 **用 TikTok 数据要注意哪些合规问题？**
 
@@ -573,7 +573,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到 TikTok 的哪些数据？**
 
-TikTok 有 28 个能力：关键词搜索、主页或对象详情、用户视频、视频详情、评论、话题内容、粉丝数量、视频文稿、电商商品搜索、带货达人、话题搜索、音乐搜索、音乐榜、账号搜索、用某音乐的视频、评论回复、商城热销榜、商城类目商品、关注列表、视频下载链接、直播间、店铺商品、商品评价、趋势话题榜、用户名换编号、链接识别、话题详情、音乐详情。每个能力的参数和返回字段见平台页 <https://everyinfra.com/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api>
+TikTok 有 28 个能力：关键词搜索、主页或对象详情、用户视频、视频详情、评论、话题内容、粉丝数量、视频文稿、电商商品搜索、带货达人、话题搜索、音乐搜索、音乐榜、账号搜索、用某音乐的视频、评论回复、商城热销榜、商城类目商品、关注列表、视频下载链接、直播间、店铺商品、商品评价、趋势话题榜、用户名换编号、链接识别、话题详情、音乐详情。每个能力的参数和返回字段见平台页 <https://everyinfra.com/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_faq>
 
 ### 实测记录
 
