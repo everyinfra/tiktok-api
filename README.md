@@ -4,7 +4,13 @@
 
 ## English
 
-This repo reads public TikTok data with Python or curl. You can search videos by keyword, read video details and comments, and look up a creator's profile and videos. You need one EveryInfra API key. You do not need a TikTok account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $0.56 per 1,000 calls (about $0.00056 per call). Failed calls and empty results are not charged. The EveryInfra TikTok API has 28 capabilities, all listed on the platform page: <https://everyinfra.com/en/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_intro>
+This repo reads public TikTok data with Python or curl. You can search videos by keyword, read video details and comments, and look up a creator's profile and videos. You need one EveryInfra API key and no platform account or cookie. These 5 capabilities cost $0.56 per 1,000 calls, and failed calls are not charged. All 40 capabilities: <https://everyinfra.com/en/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_intro>
+
+Also in this repo:
+
+| Platform | What the example reads | Per 1,000 calls | All endpoints |
+|---|---|---|---|
+| [TikTok trends](tiktok-trends/) | The trending sounds chart and videos under a hashtag | $0.56 to $0.81 | |
 
 ### Quick start
 
@@ -74,9 +80,60 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 | `profile` | $0.56 |
 | `user_videos` | $0.56 |
 
-- Billing is per call, about $0.00056 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_pricing>
+- Billing is per call, about $0.00056 each. Failed calls, parameter errors and authentication failures are not charged, and neither are empty results except the ones listed below.
+- `video` also counts as one call when the post does not exist.
+- `video` also counts as one call when the post is private.
+- `video` also counts as one call when the post is unavailable.
 - Prices for the other 23 TikTok capabilities are on the platform page: <https://everyinfra.com/en/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_pricing>
+
+### All endpoints and prices
+
+40 endpoints are live, with prices as of 2026-12-14. To call one that the example does not use, keep the same URL and change `action`.
+
+| Endpoint | `action` | Per 1,000 calls |
+|---|---|---|
+| Search | `search` | $0.56 |
+| Details | `profile` | $0.56 |
+| Videos by user | `user_videos` | $0.56 |
+| Video details | `video` | $0.56 |
+| Comments | `comments` | $0.56 |
+| Hashtag | `hashtag` | $0.56 |
+| Followers | `followers` | $0.56 |
+| Transcript | `transcript` | $0.56 |
+| Shop product search | `shop_search` | $0.56 |
+| Shop creator details | `shop_creator` | $0.56 |
+| Hashtag search | `hashtag_search` | $0.81 |
+| Music search | `music_search` | $0.81 |
+| Music chart | `music_chart` | $0.81 |
+| Account search | `user_search` | $0.56 |
+| Videos using a sound | `sound_videos` | $0.56 |
+| Comment replies | `comment_replies` | $0.56 |
+| Shop best sellers | `shop_hot_products` | $0.81 |
+| Shop products by category | `shop_category_products` | $0.81 |
+| Following | `following` | $0.64 |
+| Video download links | `video_download` | $0.64 |
+| Live room | `live_room` | $0.81 |
+| Shop store products | `shop_products` | $0.81 |
+| Shop product reviews | `shop_product_reviews` | $0.76 |
+| Shop product detail | `shop_product_detail` | $0.79 |
+| Trending hashtags | `trending_hashtags` | $0.81 |
+| Trending hashtags history | `trending_hashtags_history` | $0.81 |
+| Username to user ID | `resolve_user` | $0.56 |
+| Link recognition | `resolve_links` | $0.56 |
+| Hashtag detail | `hashtag_detail` | $0.56 |
+| Music detail | `music_detail` | $0.56 |
+| Photo post images | `photos` | $0.56 |
+| Profile contact | `profile_contact` | $0.56 |
+| Search suggestions | `search_suggest` | $0.56 |
+| Top ads | `top_ads` | $0.79 |
+| Account playlists | `user_playlists` | $0.56 |
+| Playlist videos | `playlist_videos` | $0.79 |
+| User reposts | `user_reposts` | $0.79 |
+| Account stories | `user_stories` | $0.88 |
+| Shop categories | `shop_categories` | $0.56 |
+| Shop ID from a store link | `shop_resolve_store` | $0.56 |
+
+Parameters and fields for each endpoint: <https://everyinfra.com/en/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_all>
 
 ### Fields
 
@@ -253,7 +310,7 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_faq>
+Billing is per call, from $0.56 per 1,000 calls. Failed calls, parameter errors, and authentication failures are not charged. For empty results, see Price above. Trial credit can be claimed in the console. Prices: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_faq>
 
 **Can I connect the TikTok API to Claude or Cursor?**
 
@@ -262,41 +319,6 @@ Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorizat
 **What legal points apply when I use TikTok data?**
 
 The EveryInfra Terms of Service require you to make sure your use of the data follows applicable law and the terms of the relevant platform. Do not use the data for anything illegal or anything that violates privacy or intellectual property rights. Do not use bulk scraping for harassment, fraud, or other abuse. When you use personal information such as nicknames and avatars, keep only the fields your business needs.
-
-**Which TikTok data can I get?**
-
-The EveryInfra TikTok API has 28 capabilities:
-
-- keyword search
-- profile or object details
-- videos by user
-- video details
-- comments
-- topic content
-- followers
-- transcript
-- shop product search
-- shop creator details
-- hashtag search
-- music search
-- music chart
-- account search
-- videos using a sound
-- comment replies
-- shop best sellers
-- shop products by category
-- following
-- video download links
-- live room
-- shop store products
-- shop product reviews
-- trending hashtags
-- Username to user ID
-- link recognition
-- hashtag detail
-- music detail
-
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=en_faq>
 
 ### Tested
 
@@ -312,7 +334,13 @@ Before release, we ran the 5 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 TikTok 公开数据：按关键词搜视频，读视频详情和评论，查作者资料和作者视频。只需一把 EveryInfra API Key，不用 TikTok 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $0.56（每次约 $0.00056），失败和空结果不收费。TikTok 共 28 个能力：<https://everyinfra.com/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_intro>
+本仓库用 Python 或 curl 读 TikTok 公开数据：按关键词搜视频，读视频详情和评论，查作者资料和作者视频。只需一把 EveryInfra API Key，不用平台账号和 Cookie。这 5 个接口每千次 $0.56，失败不收费。全部 40 个接口：<https://everyinfra.com/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_intro>
+
+这个仓里还有：
+
+| 平台 | 示例里有什么 | 每千次 | 全部接口 |
+|---|---|---|---|
+| [TikTok 热门](tiktok-trends/) | 热门音乐榜、话题下的视频 | $0.56 到 $0.81 | |
 
 ### 快速开始
 
@@ -382,9 +410,59 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | 主页或对象详情 | `profile` | $0.56 |
 | 用户视频 | `user_videos` | $0.56 |
 
-- 按调用次数计费，每次约 $0.00056；失败、空结果、参数错误和鉴权失败都不收费。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_pricing>
-- TikTok 其他 23 个能力的单价见平台页 <https://everyinfra.com/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_pricing>
+- 按调用次数计费，每次约 $0.00056。失败、参数错误和鉴权失败不收费，空结果除下面写明的以外也不收费。
+- `video`：帖子不存在时也算一次调用。
+- `video`：帖子设为私密时也算一次调用。
+- `video`：帖子已删或不可见时也算一次调用。
+
+### 全部接口和价格
+
+这个平台线上共 40 个接口，2026-12-14 的价格。上面示例没用到的，用同一个地址换 `action` 就能调。
+
+| 接口 | `action` | 每千次 |
+|---|---|---|
+| 关键词搜索 | `search` | $0.56 |
+| 主页或对象详情 | `profile` | $0.56 |
+| 用户视频 | `user_videos` | $0.56 |
+| 视频详情 | `video` | $0.56 |
+| 评论 | `comments` | $0.56 |
+| 话题内容 | `hashtag` | $0.56 |
+| 粉丝数量 | `followers` | $0.56 |
+| 视频文稿 | `transcript` | $0.56 |
+| 电商商品搜索 | `shop_search` | $0.56 |
+| 带货达人 | `shop_creator` | $0.56 |
+| 话题搜索 | `hashtag_search` | $0.81 |
+| 音乐搜索 | `music_search` | $0.81 |
+| 音乐榜 | `music_chart` | $0.81 |
+| 账号搜索 | `user_search` | $0.56 |
+| 用某音乐的视频 | `sound_videos` | $0.56 |
+| 评论回复 | `comment_replies` | $0.56 |
+| 商城热销榜 | `shop_hot_products` | $0.81 |
+| 商城类目商品 | `shop_category_products` | $0.81 |
+| 关注列表 | `following` | $0.64 |
+| 视频下载链接 | `video_download` | $0.64 |
+| 直播间 | `live_room` | $0.81 |
+| 店铺商品 | `shop_products` | $0.81 |
+| 商品评价 | `shop_product_reviews` | $0.76 |
+| 商品详情 | `shop_product_detail` | $0.79 |
+| 趋势话题榜 | `trending_hashtags` | $0.81 |
+| 趋势话题榜往期 | `trending_hashtags_history` | $0.81 |
+| 用户名换编号 | `resolve_user` | $0.56 |
+| 链接识别 | `resolve_links` | $0.56 |
+| 话题详情 | `hashtag_detail` | $0.56 |
+| 音乐详情 | `music_detail` | $0.56 |
+| 图文图片 | `photos` | $0.56 |
+| 主页联系方式 | `profile_contact` | $0.56 |
+| 搜索联想词 | `search_suggest` | $0.56 |
+| 热门广告 | `top_ads` | $0.79 |
+| 作者的合集 | `user_playlists` | $0.56 |
+| 合集里的作品 | `playlist_videos` | $0.79 |
+| 作者转发的作品 | `user_reposts` | $0.79 |
+| 作者正在放的快拍 | `user_stories` | $0.88 |
+| 商城类目表 | `shop_categories` | $0.56 |
+| 店铺链接换店铺编号 | `shop_resolve_store` | $0.56 |
+
+每个接口的参数和返回字段：<https://everyinfra.com/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_all>
 
 ### 返回字段
 
@@ -561,7 +639,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_faq>
+按调用次数计费，每千次 $0.56 起。失败、参数错误和鉴权失败不收费，空结果见上面「价格」。试用额度要在控制台领取。价格见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_faq>
 
 **能把 TikTok 接口接进 Claude、Cursor 吗？**
 
@@ -570,10 +648,6 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 **用 TikTok 数据要注意哪些合规问题？**
 
 EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相关平台条款，禁止用于违法、侵犯隐私或知识产权，或批量抓取用于骚扰、欺诈等恶意用途。用到昵称、头像等个人信息时，只留业务用得上的字段。
-
-**可以拿到 TikTok 的哪些数据？**
-
-TikTok 有 28 个能力：关键词搜索、主页或对象详情、用户视频、视频详情、评论、话题内容、粉丝数量、视频文稿、电商商品搜索、带货达人、话题搜索、音乐搜索、音乐榜、账号搜索、用某音乐的视频、评论回复、商城热销榜、商城类目商品、关注列表、视频下载链接、直播间、店铺商品、商品评价、趋势话题榜、用户名换编号、链接识别、话题详情、音乐详情。每个能力的参数和返回字段见平台页 <https://everyinfra.com/tiktok-api?utm_source=github&utm_medium=example_repo&utm_campaign=tiktok-api&utm_content=zh_faq>
 
 ### 实测记录
 
@@ -606,6 +680,12 @@ TikTok 有 28 个能力：关键词搜索、主页或对象详情、用户视频
   "duration_seconds": 45
 }
 ```
+
+## Updates
+
+One data API test like the ones above, every day on Telegram: [t.me/everyinfra](https://t.me/everyinfra)
+
+每天一条数据接口实测，发在 Telegram 频道：[t.me/everyinfra](https://t.me/everyinfra)
 
 <!-- company-info -->
 ## Company
