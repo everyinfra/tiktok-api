@@ -682,7 +682,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 ```
 
 <!-- ecosystem-shelf -->
-## Official EveryInfra Ecosystem (138 Platforms · 1,142 Structured APIs)
+## Official EveryInfra Ecosystem (156 Platforms · 1,595 Structured APIs)
 
 - **Cloud CLI** (no local Chrome/cookies): [`everyinfra/everyinfra-cli`](https://github.com/everyinfra/everyinfra-cli) (`npx @everyinfra/cli` · `uvx --from everyinfra-cli everyinfra`)
 - **Dify Marketplace Official Plugin**: [EveryInfra on Dify Marketplace](https://marketplace.dify.ai/plugins/everyinfra/everyinfra)
